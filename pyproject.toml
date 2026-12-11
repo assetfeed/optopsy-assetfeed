@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optopsy-assetfeed"
+version = "0.1.0"
+description = "Optopsy signal plugin: flags days when a stock is discussed far more than usual (AssetFeed mentions)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["pandas>=2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.entry-points."optopsy.signals"]
+assetfeed = "optopsy_assetfeed:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
